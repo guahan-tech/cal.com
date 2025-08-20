@@ -1,0 +1,50 @@
+[user]
+	name = guahan-tech
+	email = admin@guahan.tech
+
+[core]
+	editor = code --wait
+	autocrlf = input
+	ignorecase = false
+
+[init]
+	defaultBranch = main
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[pull]
+	rebase = false
+
+[merge]
+	tool = vscode
+
+[mergetool "vscode"]
+	cmd = code --wait $MERGED
+
+[diff]
+	tool = vscode
+
+[difftool "vscode"]
+	cmd = code --wait --diff $LOCAL $REMOTE
+
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status
+	unstage = reset HEAD --
+	last = log -1 HEAD
+	visual = !gitk
+	lg = log --oneline --graph --decorate --all
+	amend = commit --amend --no-edit
+
+[color]
+	ui = auto
+
+[branch]
+	autosetupmerge = always
+
+[rerere]
+	enabled = true
