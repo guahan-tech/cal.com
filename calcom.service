@@ -1,0 +1,49 @@
+[Unit]
+Description=Cal.com - Open Source Scheduling Platform
+Documentation=https://cal.com/docs
+After=network.target postgresql.service
+Requires=network.target
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=calcom
+Group=calcom
+WorkingDirectory=/opt/cal.com
+Environment=NODE_ENV=production
+Environment=PORT=3001
+EnvironmentFile=/opt/cal.com/.env
+ExecStartPre=/usr/bin/yarn install --production --frozen-lockfile
+ExecStartPre=/usr/bin/yarn build
+ExecStart=/usr/bin/yarn start
+Restart=always
+RestartSec=10
+KillMode=process
+TimeoutSec=300
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=calcom
+
+# Security settings
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/cal.com
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+PrivateMounts=yes
+
+[Install]
+WantedBy=multi-user.target
